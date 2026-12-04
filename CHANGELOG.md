@@ -1,0 +1,188 @@
+# Changelog
+
+All notable changes to Stackex are listed here, newest first. Each version's notes also appear on its
+[GitHub release](https://github.com/NeonPixelStudio/stackex-releases/releases) and in the update prompt inside Stackex.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). While Stackex is below 1.0, a minor version (0.**2**.0)
+marks bigger changes and a patch version (0.1.**9**) marks fixes and smaller improvements.
+
+## [Unreleased]
+
+## [0.2.0] - 2026-12-04
+
+A security and reliability release, based on an independent review of Stackex 0.1.6.
+
+### Security
+
+- Web pages in panels can no longer use your camera, microphone, location or notifications. Before, Electron allowed
+  these without asking. Only Stackex itself may use the microphone, for voice conversations.
+- A Stackex window can't be navigated to a website (for example by dropping a link on it), and pop-ups never open
+  Stackex windows. Web links open in your browser.
+- Full access, MCP servers that run a command, plugin installs, and making Codex run without asking by default now
+  need your OK in a native macOS dialog. Stackex's own window can't answer that dialog, so a fault in the window
+  can't turn these on by itself.
+- Only files you actually drag in can be attached from a drop.
+- Remote-host access tokens are now stored encrypted in your Keychain (existing ones are moved there automatically).
+  Unencrypted `ws://` exec-server URLs are only allowed for this Mac (`localhost`). Use `wss://` for other machines.
+- The installed app ignores developer and test switches, and Electron's "run as Node", `NODE_OPTIONS` and debugger
+  switches are turned off. App files are checked for tampering when they load, and cookies are encrypted.
+- Removed unused permission texts (camera, Bluetooth, audio capture) and the "allow arbitrary loads" network
+  exception from the app's Info.plist. Developer tools are no longer in the View menu.
+
+### Added
+
+- **Scheduled tasks run even after you quit Stackex.** Stackex opens in the background at a task's time when it
+  isn't running. Runs it still misses (for example while the Mac was off) are shown in Scheduled, with **Run now**,
+  and you get a notification.
+- **Settings → General → Codex** shows which Codex Stackex uses and lets you choose another one. The "Codex not
+  found" banner has **Choose Codex…** too.
+- **Settings → General → Ask before quitting** turns off the question Quit asks when scheduled tasks are on.
+- The update prompt now lists what's new in the version it installs.
+
+### Changed
+
+- Quit asks about scheduled tasks only when you choose Quit (⌘Q), with two buttons and "Don't ask again". Restart,
+  Shut Down and Log Out no longer get stuck on it.
+- A newly created or re-enabled scheduled task waits for its next time instead of running right away when that
+  time already passed today.
+- Stackex tells Codex its real version (it used to say 0.1.0).
+
+### Fixed
+
+- Codex installed with npm, nvm, Homebrew or bun is now found when Stackex is opened from the Dock, and Codex can
+  find `node`. Stackex reads your shell's PATH, including `~/.zshrc`.
+- Settings, projects and schedules can no longer be lost if Stackex crashes or the disk fills up while saving. An
+  unreadable settings file is kept aside instead of being replaced.
+- If Codex crashes, Stackex shows "Codex stopped" and starts it again on your next request, instead of showing an
+  error dialog.
+- A request Codex never answers no longer leaves a window waiting forever (it times out with an explanation).
+- Approvals and questions from a chat (for example a scheduled task) are no longer lost when no window is open,
+  or when the chat is opened later or in another window.
+- Each window now stops listening for display changes when it closes (a slow memory build-up in long sessions).
+
+### Removed
+
+- Leftover demo screens and sample images, and source map files in the app bundle.
+
+## [0.1.9] - 2026-12-04
+
+### Changed
+
+- Faster chats: replies stream more smoothly, long replies no longer slow down as they grow, and long chats open
+  without freezing (the newest messages appear first, older ones fill in right after).
+- Switching chats and resizing the window are faster.
+
+### Added
+
+- Help → Report a Problem (and the log) now says whether the Codex engine runs natively on Apple silicon or
+  through Rosetta, and what to reinstall if it's the slower Intel version.
+
+## [0.1.8] - 2026-12-03
+
+### Added
+
+- **Help → Report a Problem**: describe what happened, and Stackex saves a report (versions plus a recent log with
+  no messages, files or passwords) and opens an email draft to send it.
+- **Help → Show Log Files.** Stackex keeps a small log of events and errors to help diagnose problems.
+
+## [0.1.7] - 2026-12-02
+
+### Added
+
+- Runs natively on Apple silicon (M1 and later) as well as Intel Macs: one universal download.
+- Each chat keeps its own panels (links, images, terminal, files) and layout. Home has its own.
+- A message rail for jumping between your messages in long chats, and a Summary card with a chat's outputs and
+  sources.
+
+### Changed
+
+- Chats open instantly: recent chats load in the background, and reopening one is immediate.
+- The chat view matches the Codex app more closely.
+
+### Security
+
+- Updated packaging tools to fix known vulnerabilities in `tar` and `minimatch`.
+
+## [0.1.6] - 2026-12-01
+
+### Added
+
+- A banner when Codex is missing or older than Stackex is tested with, saying what to do.
+- Features that are still being tested are labelled **Beta**.
+
+### Changed
+
+- Stackex is signed with a Developer ID and notarized by Apple, so it opens on any Mac without warnings.
+
+### Fixed
+
+- First-run problems found on a clean Mac (no Codex, never signed in, Codex failing to start). Nothing you type is
+  lost while Stackex gets ready.
+
+## [0.1.5] - 2026-12-01
+
+### Added
+
+- **Remote hosts**: run chats on another machine over SSH or an exec-server URL (Beta).
+- **Mini window**: a small always-on-top view of a chat (⇧⌘M).
+- **Settings → Memory** and **Settings → Experimental**.
+
+### Changed
+
+- Faster startup: the terminal, Markdown and phone pairing load when first needed.
+- Keyboard and VoiceOver: every control is named and reachable, and F6 moves between areas.
+
+## [0.1.4] - 2026-12-01
+
+### Added
+
+- Your workspace (open chat, panels, web pages, terminal history) comes back after a restart.
+- Chat folders, and pins that sync with the Codex app.
+- **Settings → Configuration** edits Codex's `config.toml`.
+- Scheduled tasks keep running with the window closed, and **Open at login** starts Stackex in the background.
+
+## [0.1.3] - 2026-12-01
+
+### Fixed
+
+- Dragging the sidebar, chat or a panel to a window edge works again.
+
+## [0.1.2] - 2026-12-01
+
+### Fixed
+
+- The new-tab page fits any panel width.
+
+## [0.1.1] - 2026-12-01
+
+### Fixed
+
+- Controls in very narrow panels shrink or wrap instead of being cut off.
+
+## [0.1.0] - 2026-12-01
+
+First release.
+
+### Added
+
+- Chat with Codex: history, multiple chats, Markdown, plan mode, attachments, model and reasoning choice, and
+  permission modes.
+- A flexible workspace: move the sidebar and chat to any edge, and open links, images, the terminal (⌘J), changes
+  (⇧⌘G) and files (⇧⌘E) in resizable panels.
+- Edit and resend messages, undo a turn's file changes, fork chats, open a chat in a new window, worktrees, code
+  review, slash commands, queued messages, cloud tasks, voice and phone pairing.
+- Light mode, and automatic updates.
+
+[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.0
+[0.1.9]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.9
+[0.1.8]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.8
+[0.1.7]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.7
+[0.1.6]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.6
+[0.1.5]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.5
+[0.1.4]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.4
+[0.1.3]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.3
+[0.1.2]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.2
+[0.1.1]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.1
+[0.1.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.0
