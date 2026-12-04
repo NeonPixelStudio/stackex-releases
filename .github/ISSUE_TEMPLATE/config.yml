@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private problem report (recommended)
+    url: https://github.com/NeonPixelStudio/stackex-releases#report-a-problem
+    about: In Stackex, choose Help → Report a Problem… to send a report with logs by email.
+  - name: Security vulnerability
+    url: https://github.com/NeonPixelStudio/stackex-releases/security/advisories/new
+    about: Report security problems privately, not in a public issue.
