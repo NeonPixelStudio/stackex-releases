@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in Stackex doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Issues are **public**: don't include chat contents, file contents, tokens or anything private.
+        For a private report with logs attached, use **Help → Report a Problem…** in Stackex instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a chat…
+        2. Click…
+  - type: input
+    id: version
+    attributes:
+      label: Stackex version
+      description: Stackex → About Stackex
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: "MacBook Air M2, macOS 15.2"
+    validations:
+      required: true
+  - type: input
+    id: codex
+    attributes:
+      label: Codex version (if you know it)
+      placeholder: "0.171.0"
