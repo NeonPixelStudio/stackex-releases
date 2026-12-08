@@ -52,6 +52,17 @@ quit. To check right away, choose **Stackex → Check for Updates…**.
 
 Every version's changes are in the [changelog](CHANGELOG.md) and on the [releases page](https://github.com/NeonPixelStudio/stackex-releases/releases).
 
+## Approval modes
+
+The approval menu under the message box sets how much Codex may do without asking, per chat:
+
+- **Ask for approval** (the default): Codex can read files freely, and asks before it changes files or goes online.
+- **Approve for me**: Codex works freely inside the chat's project folder, and asks before anything outside it.
+- **Full access**: no sandbox. Codex can change any file on your Mac and use the internet without asking. Stackex
+  asks you to confirm this in a macOS dialog first.
+
+Codex enforces these with its own sandbox. Chats without a project work in a private scratch folder.
+
 ## Your data and privacy
 
 - Your chats are handled by Codex and stored where Codex keeps them (`~/.codex`), the same as in the Codex app.
