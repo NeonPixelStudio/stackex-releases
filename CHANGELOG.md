@@ -9,6 +9,40 @@ marks bigger changes and a patch version (0.1.**9**) marks fixes and smaller imp
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
+Feedback to OpenAI, the Summary card's + menus, and a light mode that matches Codex.
+
+### Added
+
+- **Feedback to OpenAI**, as in Codex: a **Feedback** button on replies (Good response / Bad response) and
+  **Help → Send Feedback to OpenAI…** open a **Share feedback** dialog. It sends your feedback through Codex itself,
+  signed in as you, with an optional copy of Codex's diagnostic logs, or saves the diagnostics as a .zip instead.
+  Nothing is sent until you press **Submit**.
+- **Branch in new chat** under a reply's **More actions** menu starts a new chat from that point.
+- The Summary card's **+** buttons: **Create an output** (document, presentation, spreadsheet or site) fills in the
+  message box with the matching Codex skill, and **Attach files or connect apps** attaches files or opens Plugins.
+
+### Fixed
+
+- The Summary card sometimes stayed hidden at a window width right at its cut-off.
+
+### Changed
+
+- The sidebar, chat view, Summary card and approval menu match the current Codex app: sidebar colours (lighter while
+  the window is active), text weights and row spacing; 14px chat text; long chat titles fade out at the end.
+- When a chat is open in another app, the message box is replaced by a card with **Retry** and **Branch chat**, as in
+  Codex. A chat can be branched (forked) even while it's view-only.
+- The approval menu has a **Learn more** link and clearer one-line descriptions.
+- The avatar shows the initials of your name (from your email), and nothing when signed out.
+- The folder icon before a chat's title only shows for chats in a project, a worktree or on a remote host.
+- Light mode matches Codex's: a lighter sidebar, the message box on soft shadows instead of a grey outline, paler
+  blue message bubbles, a dimmed Send button while there's nothing to send, and near-white menus and dialogs.
+
+### Removed
+
+- Unused mock-up screens left in the source.
+
 ## [0.2.0] - 2026-12-04
 
 A security and reliability release, based on an independent review of Stackex 0.1.6.
@@ -174,7 +208,8 @@ First release.
   review, slash commands, queued messages, cloud tasks, voice and phone pairing.
 - Light mode, and automatic updates.
 
-[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.1
 [0.2.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.0
 [0.1.9]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.9
 [0.1.8]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.8
