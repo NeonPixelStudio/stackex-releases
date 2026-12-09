@@ -9,6 +9,21 @@ marks bigger changes and a patch version (0.1.**9**) marks fixes and smaller imp
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+A safer home for Stackex's window, and a fix for narrow windows when Codex isn't installed.
+
+### Changed
+
+- Stackex's window now loads from its own `app://stackex` address instead of a file on disk, which gives it an
+  origin of its own. Your layout, theme, bookmarks, pinned chats and other window settings move over automatically
+  the first time you open this version.
+
+### Fixed
+
+- When Codex isn't installed, the "Stackex needs Codex" banner no longer covers buttons and search fields in narrow
+  windows: the page moves down below it, and its buttons wrap instead of being cut off.
+
 ## [0.2.1] - 2026-12-07
 
 Feedback to OpenAI, the Summary card's + menus, and a light mode that matches Codex.
@@ -208,7 +223,8 @@ First release.
   review, slash commands, queued messages, cloud tasks, voice and phone pairing.
 - Light mode, and automatic updates.
 
-[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.2
 [0.2.1]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.1
 [0.2.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.0
 [0.1.9]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.1.9
