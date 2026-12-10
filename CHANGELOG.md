@@ -9,6 +9,22 @@ marks bigger changes and a patch version (0.1.**9**) marks fixes and smaller imp
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-09
+
+Updates that reach you even if you never quit Stackex, and a chat header that matches Codex. To install this one,
+choose Restart now (or quit Stackex once); later updates also install by themselves while Stackex is idle.
+
+### Changed
+
+- Updates reach you even if you never quit Stackex: with its windows closed and nothing running, a downloaded
+  update installs quietly and Stackex restarts in the background. The update question only appears while you're
+  using Stackex (never in front of another app), "Later" is the default, and the Stackex menu offers "Restart to
+  Update". Update steps are logged.
+- The chat header matches Codex: ⋯, Share, Summary and Show tabs. Changes is still one keystroke away (⇧⌘G, or
+  `/diff`) and in the tabs panel.
+- A reply that starts a turn on its own, without a message from you, now gets a
+  timestamp when it comes more than ten minutes after the previous reply, as in Codex.
+
 ## [0.2.2] - 2026-12-09
 
 A safer home for Stackex's window, and a fix for narrow windows when Codex isn't installed.
@@ -223,7 +239,8 @@ First release.
   review, slash commands, queued messages, cloud tasks, voice and phone pairing.
 - Light mode, and automatic updates.
 
-[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.3
 [0.2.2]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.2
 [0.2.1]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.1
 [0.2.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.0
