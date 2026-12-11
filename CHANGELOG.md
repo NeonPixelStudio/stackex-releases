@@ -9,6 +9,26 @@ marks bigger changes and a patch version (0.1.**9**) marks fixes and smaller imp
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
+A sidebar that matches Codex, and a much faster Stackex: it starts sooner, long chats open without a pause, and
+switching between chats is close to instant.
+
+### Changed
+
+- The sidebar matches Codex 26.1204: one column with New chat, Scheduled, Library, Plugins, Code Review and More
+  (Images, Projects, Cloud tasks) above your chats, and your name at the bottom. The icon rail is gone, and the
+  sidebar stays put on every page except Settings.
+- Scheduled lists your tasks on its page, with Add; Plugins and Skills are tabs on one page.
+- The Getting started checklist starts open, shows how many steps are done, and remembers if you collapse it.
+
+### Fixed
+
+- Faster everywhere: Stackex starts sooner (its scripts are cached again), long chats open without freezing the
+  window, and replies stay smooth while they stream, even with large code blocks. Switching back to a chat reuses
+  what was already drawn, so it takes about a frame.
+- Opening a chat no longer makes its newest message jump down a moment after it appears.
+
 ## [0.2.3] - 2026-12-09
 
 Updates that reach you even if you never quit Stackex, and a chat header that matches Codex. To install this one,
@@ -239,7 +259,8 @@ First release.
   review, slash commands, queued messages, cloud tasks, voice and phone pairing.
 - Light mode, and automatic updates.
 
-[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/NeonPixelStudio/stackex-releases/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.3.0
 [0.2.3]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.3
 [0.2.2]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.2
 [0.2.1]: https://github.com/NeonPixelStudio/stackex-releases/releases/tag/v0.2.1
